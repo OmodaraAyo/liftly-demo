@@ -12,7 +12,7 @@ interface UseCaseProps {
 export const useCaseList: UseCaseProps[] = [
   {
     title: "Gift Shopping",
-    image: "/green-orange-gift.png",
+    image: "/gift-shopping.svg",
     imgColor: "liftly-green-500",
     buttonColor: "liftly-green-600",
     buttonHoverColor: "liftly-green-700",
@@ -21,7 +21,7 @@ export const useCaseList: UseCaseProps[] = [
   },
   {
     title: "Holiday Gatherings",
-    image: "/holiday-gatherings.png",
+    image: "/holiday-gathering.svg",
     imgColor: "liftly-orange-500",
     buttonColor: "liftly-orange-600",
     buttonHoverColor: "liftly-orange-700",
@@ -30,7 +30,7 @@ export const useCaseList: UseCaseProps[] = [
   },
   {
     title: "Event Planning",
-    image: "/event-planning.png",
+    image: "/event-planning.svg",
     imgColor: "liftly-red-500",
     buttonColor: "liftly-red-600",
     buttonHoverColor: "liftly-red-700",
@@ -39,7 +39,7 @@ export const useCaseList: UseCaseProps[] = [
   },
   {
     title: "Family Celebrations",
-    image: "/family-celebrations.png",
+    image: "/family-celebration.svg",
     imgColor: "liftly-orange-500",
     buttonColor: "liftly-orange-600",
     buttonHoverColor: "liftly-orange-700",
