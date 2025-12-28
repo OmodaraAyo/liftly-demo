@@ -11,8 +11,8 @@ export default function HeroSection() {
       <div className="absolute inset-0 ">
         <Link href="/">
         <Image
-          src="/christmas-hero-section.png"
-          alt="Luchtfoto bosweg"
+          src="/hero-section-christmas-image.svg"
+          alt="hero"
           fill
           className="object-cover"
           priority

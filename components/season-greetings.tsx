@@ -1,7 +1,5 @@
 "use client";
 import Image from "next/image";
-import { ArrowDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 export default function SeasonGreetingsSection() {
   return (
@@ -9,8 +7,8 @@ export default function SeasonGreetingsSection() {
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
-          src="/chirstmas-people.png"
-          alt="Luchtfoto bosweg"
+          src="/session-greetings.svg"
+          alt="session greetings"
           fill
           className="object-cover"
           priority
