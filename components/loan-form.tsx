@@ -68,9 +68,8 @@ export default function LoanApplicationDialog({
     error: statesError,
   } = useSWR("/api/geo", fetcher, { revalidateOnFocus: false });
 
-  const usStatesList = usaStateCityList.GetState(); // ["Alabama", "Alaska", ... ]
+  const usStatesList = usaStateCityList.GetState();
 
-  // Update cities whenever a state is selected
   useEffect(() => {
     if (!selectedState) {
       setAvailableCities([]);
@@ -114,7 +113,7 @@ export default function LoanApplicationDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
 
-      <DialogContent className="w-full md:max-w-3xl px-4 md:px-8 bg-white rounded-lg">
+      <DialogContent className="w-full md:max-w-3xl px-4 md:px-8 bg-white rounded-lg max-h-dvh md:max-h-[90vh] overflow-y-auto">
         <DialogHeader className="text-left mb-6">
           <DialogTitle className="text-2xl font-semibold -mt-3">
             Loan Application
@@ -123,7 +122,7 @@ export default function LoanApplicationDialog({
 
         <div className="-mx-4 md:-mx-8 border-t border-liftly-green-700 -mt-6 mb-4"></div>
 
-        <ScrollArea className="max-h-[70vh] pr-7">
+        {/* <ScrollArea className="max-h-[70vh] pr-7"> */}
           <form onSubmit={handleFormSubmit} className="space-y-8">
             {/* Name Fields */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -338,7 +337,7 @@ export default function LoanApplicationDialog({
               )}
             </Button>
           </form>
-        </ScrollArea>
+        {/* </ScrollArea> */}
       </DialogContent>
     </Dialog>
   );
