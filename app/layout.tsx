@@ -3,13 +3,14 @@ import type { Metadata } from "next"
 import { Inter, Quicksand } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
+import { Toaster } from "@/components/ui/sonner"
 
 const _inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const _quicksand = Quicksand({ subsets: ["latin"], variable: "--font-quicksand" })
 
 export const metadata: Metadata = {
-  title: "December Support Loan Application",
-  description: "Quick application for zero-interest December support loans. Apply in 2-3 minutes.",
+  title: "Liftly",
+  description: "Quick application for zero-interest support loans. Apply in 2-3 minutes",
   icons: {
     icon: [
       {
@@ -39,6 +40,7 @@ export default function RootLayout({
       <body className={`${_inter.variable} ${_quicksand.variable} font-sans antialiased`}>
         {children}
         <Analytics />
+        <Toaster/>
       </body>
     </html>
   )

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import useSWR from "swr";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,7 +21,14 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-
+import { ScrollArea } from "./ui/scroll-area";
+import { toast } from "sonner";
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
+import { E164Number } from "libphonenumber-js";
+import { useRouter } from "next/navigation";
+import { submitLoanRequest } from "@/app/actions";
+import usaStateCityList from "usastatecitylist";
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
@@ -36,33 +43,68 @@ export default function LoanApplicationDialog({
   open: externalOpen,
   onOpenChange: externalOnOpenChange,
 }: LoanApplicationDialogProps) {
+  // Dialog state
   const [internalOpen, setInternalOpen] = useState(false);
   const isControlled = externalOpen !== undefined;
   const open = isControlled ? externalOpen! : internalOpen;
   const setOpen = isControlled ? externalOnOpenChange! : setInternalOpen;
 
+  const router = useRouter();
+
+  // Form state
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const { data: geo, isLoading: statesLoading, error: statesError } = useSWR(
-    "/api/geo",
-    fetcher,
-    { revalidateOnFocus: false }
-  );
+  const [phoneNumber, setPhoneNumber] = useState<E164Number | undefined>(undefined);
+  const [selectedState, setSelectedState] = useState("");
+  const [availableCities, setAvailableCities] = useState<string[]>([]);
+  const [selectedCity, setSelectedCity] = useState("");
+  const [zipCode, setZipCode] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  // Load US states from API
+  const {
+    data: geoData,
+    isLoading: isStatesLoading,
+    error: statesError,
+  } = useSWR("/api/geo", fetcher, { revalidateOnFocus: false });
+
+  const usStatesList = usaStateCityList.GetState(); // ["Alabama", "Alaska", ... ]
+
+  // Update cities whenever a state is selected
+  useEffect(() => {
+    if (!selectedState) {
+      setAvailableCities([]);
+      setSelectedCity("");
+      setZipCode("");
+      return;
+    }
+
+    const citiesForSelectedState = usaStateCityList.GetCities(selectedState) || [];
+    setAvailableCities(citiesForSelectedState);
+    setSelectedCity("");
+    setZipCode("");
+  }, [selectedState]);
+
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setError("");
+    setErrorMessage("");
 
     const formData = new FormData(e.currentTarget);
+    formData.set("phone", phoneNumber || "");
+    formData.set("state", selectedState);
+    formData.set("city", selectedCity);
+    formData.set("zip", zipCode);
 
     try {
-      console.log("Loan Application Submitted:", Object.fromEntries(formData));
-      // await submitLoanRequest(formData);
-      // setOpen(false); // Close on success if you want
+      console.log("Submitting Loan Application:", Object.fromEntries(formData));
+      await submitLoanRequest(formData);
+      toast.success("Loan application submitted successfully!");
+      router.push("/success");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Submission failed.");
+      const message = err instanceof Error ? err.message : "Submission failed.";
+      setErrorMessage(message);
+      toast.error(message);
     } finally {
       setIsSubmitting(false);
     }
@@ -72,134 +114,231 @@ export default function LoanApplicationDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
 
-      <DialogContent className="w-full md:max-w-3xl! px-8  bg-white rounded-lg overflow-y-auto max-h-[90vh]">
+      <DialogContent className="w-full md:max-w-3xl px-4 md:px-8 bg-white rounded-lg">
         <DialogHeader className="text-left mb-6">
-          <DialogTitle className="text-2xl font-semibold -mt-3">Loan Application</DialogTitle>
+          <DialogTitle className="text-2xl font-semibold -mt-3">
+            Loan Application
+          </DialogTitle>
         </DialogHeader>
 
-        <div className="-mx-8 border-t border-liftly-green-700 -mt-6 mb-4"></div>
-        <form onSubmit={handleSubmit} className="space-y-8">
-          {/* First & Last Name */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-2">
-              <Label htmlFor="firstName" className="tracking-wider">First Name</Label>
-              <Input id="firstName" name="firstName" placeholder="John" required />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="lastName" className="tracking-wider">Last Name</Label>
-              <Input id="lastName" name="lastName" placeholder="Doe" required />
-            </div>
-          </div>
+        <div className="-mx-4 md:-mx-8 border-t border-liftly-green-700 -mt-6 mb-4"></div>
 
-          {/* Phone & State */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-2">
-              <Label htmlFor="phone" className="tracking-wider">Phone Number</Label>
-              <Input id="phone" name="phone" type="tel" placeholder="(555) 123-4567" required />
+        <ScrollArea className="max-h-[70vh] pr-7">
+          <form onSubmit={handleFormSubmit} className="space-y-8">
+            {/* Name Fields */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label htmlFor="firstName" className="tracking-wider">
+                  First Name <span className="text-liftly-red-200">*</span>
+                </Label>
+                <Input
+                  id="firstName"
+                  name="firstName"
+                  placeholder="John"
+                  required
+                  className="w-full focus:border-liftly-green-700 focus:ring-liftly-green-700"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="lastName" className="tracking-wider">
+                  Last Name <span className="text-liftly-red-200">*</span>
+                </Label>
+                <Input
+                  id="lastName"
+                  name="lastName"
+                  placeholder="Doe"
+                  required
+                  className="w-full focus:border-liftly-green-700 focus:ring-liftly-green-700"
+                />
+              </div>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="state" className="tracking-wider">State</Label>
-              <Select name="state" required disabled={statesLoading || !!statesError}>
-                <SelectTrigger id="state" className="w-full">
-                  <SelectValue
-                    placeholder={
-                      statesLoading
-                        ? "Select state"
-                        : statesError
-                        ? "Failed to load"
-                        : "Select state"
-                    }
-                  />
-                </SelectTrigger>
-                <SelectContent>
-                  {geo?.map((state: { value: string; label: string }) => (
-                    <SelectItem key={state.value} value={state.value}>
-                      {state.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
 
-          {/* City & ZIP */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-2">
-              <Label htmlFor="city" className="tracking-wider">Current City</Label>
-              <Input id="city" name="city" placeholder="Enter city" required />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="zip" className="tracking-wider">ZIP Code</Label>
-              <Input id="zip" name="zip" placeholder="Enter ZIP code" required />
-            </div>
-          </div>
+            {/* Phone & Email */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label htmlFor="phone" className="tracking-wider">
+                  Phone Number <span className="text-liftly-red-200">*</span>
+                </Label>
+                <PhoneInput
+                  id="phone"
+                  value={phoneNumber}
+                  onChange={setPhoneNumber}
+                  defaultCountry="US"
+                  international={false}
+                  countryCallingCodeEditable={false}
+                  placeholder="(555) 123-4567"
+                  maxLength={14}
+                  inputComponent={Input as any}
+                />
 
-          {/* Amount & Term */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-2">
-              <Label htmlFor="amount" className="tracking-wider">Loan Amount</Label>
-              <Input id="amount" name="amount" type="number" placeholder="15,000" min="1" required />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="email" className="tracking-wider">
+                  Email <span className="text-liftly-red-200">*</span>
+                </Label>
+                <Input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  required
+                  className="w-full focus:border-liftly-green-700 focus:ring-liftly-green-700"
+                />
+              </div>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="term" className="tracking-wider">Loan Term</Label>
-              <Select name="term" required>
-                <SelectTrigger id="term" className="w-full">
-                  <SelectValue placeholder="Select repayment period" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="2-weeks">2 weeks</SelectItem>
-                  <SelectItem value="1-month">1 month</SelectItem>
-                  <SelectItem value="3-months">3 months</SelectItem>
-                  <SelectItem value="6-months">6 months</SelectItem>
-                  <SelectItem value="custom">Custom</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
 
-          {/* Referral & Goal */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-2">
-              <Label htmlFor="referral" className="tracking-wider">Referral code</Label>
-              <Input id="referral" name="referral" placeholder="Enter code" />
+            {/* State & City */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label htmlFor="state" className="tracking-wider">
+                  State <span className="text-liftly-red-200">*</span>
+                </Label>
+                <Select
+                  name="state"
+                  value={selectedState}
+                  onValueChange={setSelectedState}
+                  required
+                  disabled={isStatesLoading || !!statesError}
+                >
+                  <SelectTrigger id="state" className="w-full">
+                    <SelectValue placeholder="Select state" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {usStatesList.map((stateName: any) => (
+                      <SelectItem key={stateName} value={stateName}>
+                        {stateName}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="city" className="tracking-wider">
+                  Current City <span className="text-liftly-red-200">*</span>
+                </Label>
+                <Select
+                  name="city"
+                  value={selectedCity}
+                  onValueChange={setSelectedCity}
+                  required
+                  disabled={!availableCities.length}
+                >
+                  <SelectTrigger id="city" className="w-full">
+                    <SelectValue placeholder="Select city" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {Array.from(new Set(availableCities)).map((cityName, index) => (
+                    <SelectItem key={`${cityName}-${index}`} value={cityName}>
+                      {cityName}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
+
+            {/* ZIP & Loan Amount */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label htmlFor="zip" className="tracking-wider">
+                  ZIP Code <span className="text-liftly-red-200">*</span>
+                </Label>
+                <Input
+                  id="zip"
+                  name="zip"
+                  value={zipCode}
+                  onChange={(e) => setZipCode(e.target.value)}
+                  placeholder="Enter ZIP code"
+                  maxLength={5}
+                  minLength={5}
+                  required
+                  className="w-full focus:border-liftly-green-700 focus:ring-liftly-green-700"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="amount" className="tracking-wider">
+                  Loan Amount <span className="text-liftly-red-200">*</span>
+                </Label>
+                <Input
+                  id="amount"
+                  name="amount"
+                  type="number"
+                  placeholder="15,000"
+                  min={1000}
+                  required
+                  className="w-full focus:border-liftly-green-700 focus:ring-liftly-green-700"
+                />
+              </div>
+            </div>
+
+            {/* Loan Term & Referral */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label htmlFor="term" className="tracking-wider">
+                  Loan Term <span className="text-liftly-red-200">*</span>
+                </Label>
+                <Select name="term" required>
+                  <SelectTrigger id="term" className="w-full">
+                    <SelectValue placeholder="Select repayment period" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="2-weeks">2 weeks</SelectItem>
+                    <SelectItem value="1-month">1 month</SelectItem>
+                    <SelectItem value="3-months">3 months</SelectItem>
+                    <SelectItem value="6-months">6 months</SelectItem>
+                    <SelectItem value="custom">Custom</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="referral" className="tracking-wider">
+                  Referral Code
+                </Label>
+                <Input
+                  id="referral"
+                  name="referral"
+                  placeholder="Enter code"
+                  className="w-full focus:border-liftly-green-700 focus:ring-liftly-green-700"
+                />
+              </div>
+            </div>
+
+            {/* Goal */}
             <div className="space-y-2">
-              <Label htmlFor="goal" className="tracking-wider">Goal</Label>
+              <Label htmlFor="goal" className="tracking-wider">
+                Goal <span className="text-liftly-red-200">*</span>
+              </Label>
               <Textarea
                 id="goal"
                 name="goal"
                 placeholder="What would you like funding for?"
                 rows={4}
                 maxLength={500}
-                className="resize-none"
+                required
+                className="resize-none focus:border-liftly-green-700 focus:ring-liftly-green-700 w-full h-25"
               />
               <p className="text-xs text-muted-foreground">Maximum 500 characters</p>
             </div>
-          </div>
 
-          {error && (
-            <p className="text-center text-destructive bg-destructive/10 py-3 rounded-md">
-              {error}
-            </p>
-          )}
+            <div className="-mx-4 md:-mx-8 border-t border-liftly-green-700 mb-4"></div>
 
-          <div className="-mx-8 border-t border-liftly-green-700 mb-4"></div>
-          <Button
-            type="submit"
-            size="lg"
-            disabled={isSubmitting}
-            className="w-full bg-liftly-green-600 hover:bg-liftly-green-700 text-white py-6 text-lg rounded-full font-medium"
-          >
-            {isSubmitting ? (
-              <>
-                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                Submitting...
-              </>
-            ) : (
-              "Submit"
-            )}
-          </Button>
-        </form>
+            <Button
+              type="submit"
+              size="lg"
+              disabled={isSubmitting}
+              className="w-full bg-liftly-green-600 hover:bg-liftly-green-700 text-white py-6 text-lg rounded-full font-medium"
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                  Submitting...
+                </>
+              ) : (
+                "Submit"
+              )}
+            </Button>
+          </form>
+        </ScrollArea>
       </DialogContent>
     </Dialog>
   );

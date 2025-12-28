@@ -1,24 +1,23 @@
 "use client";
 import Image from "next/image";
-import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
-import LoanForm from "./loan-form";
 import LoanApplicationDialog from "./loan-form";
+import Link from "next/link";
 
 export default function HeroSection() {
-  const [isFormOpen, setIsFormOpen] = useState(false)
   return (
     <section className="relative min-h-screen flex items-start justify-center overflow-hidden lg:h-200">
       {/* Background Image */}
       <div className="absolute inset-0 ">
+        <Link href="/">
         <Image
           src="/christmas-hero-section.png"
           alt="Luchtfoto bosweg"
           fill
           className="object-cover"
           priority
-        />
+        /> 
+        </Link>
         <div className="absolute inset-0 bg-black/60" />
       </div>
 
@@ -51,7 +50,7 @@ export default function HeroSection() {
         </div>
 
         {/* Hero Title */}
-        <div className="text-white -mt- font-ngetic">
+        <div className="text-white font-ngetic">
           <h1 className="font-semibold tracking-[0.2rem] leading-loose text-balance">
             <span className="block text-left text-5xl md:text-7xl lg:text-8xl">
               Fair Funding

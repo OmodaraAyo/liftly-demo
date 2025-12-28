@@ -22,7 +22,7 @@ export default function Footer() {
       {/* Content */}
       <div className="flex-2 flex flex-col justify-between space-y-6 md:pt-6 md:space-y-10 px-5 md:px-12">
 
-        <h2 className="text-lg md:text-xl leading-8 space-y-6 mb-6 flex flex-col md:flex-row justify-between items-start md:items-start">
+        <h2 className="text-md md:text-xl leading-8 space-y-6 mb-6 flex flex-col md:flex-row justify-between items-start md:items-start">
           <span className="max-w-md text-balanced text-left">
             Liftly guides people and small businesses toward stress-free funding options that are ethical, transparent, and designed for long-term financial stability.
           </span>
@@ -30,7 +30,7 @@ export default function Footer() {
         </h2>
 
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 md:gap-0">
-          <p className="text-lg md:text-xl max-w-4xl leading-8 justify-between flex flex-row gap-2 md:gap-10 md:items-start text-left">
+          <p className="text-md md:text-xl max-w-4xl leading-8 justify-between flex flex-row gap-2 md:gap-10 md:items-start text-left">
             <span>&copy; {new Date().getFullYear()} Liftly</span>
             <span>Privacy Policy</span>
           </p>
@@ -39,7 +39,7 @@ export default function Footer() {
             <p className="md:font-semibold">Follow Us</p>
             <Button
               variant="default"
-              className="bg-white w-fit h-fit px-0.5 rounded-md text-liftly-green-600 font-bold hover:bg-gray-200 hover:text-liftly-green-400 transition-colors duration-300"
+              className="bg-white w-fit h-fit rounded-md text-liftly-green-600 font-bold hover:bg-gray-200 hover:text-liftly-green-400 transition-colors duration-300"
             >
               <Linkedin className="text-liftly-700" />
             </Button>
