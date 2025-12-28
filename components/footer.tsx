@@ -39,7 +39,7 @@ export default function Footer() {
             <p className="md:font-semibold">Follow Us</p>
             <Button
               variant="default"
-              className="bg-white w-fit h-fit p-2 rounded-md text-liftly-green-600 font-bold hover:bg-gray-200 hover:text-liftly-green-400 transition-colors duration-300"
+              className="bg-white w-fit h-fit px-0.5 rounded-md text-liftly-green-600 font-bold hover:bg-gray-200 hover:text-liftly-green-400 transition-colors duration-300"
             >
               <Linkedin className="text-liftly-700" />
             </Button>
