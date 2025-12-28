@@ -1,4 +1,5 @@
 import HeroSection from "@/components/hero-section";
+import HowItWorksSection from "@/components/how-it-works";
 import MissionSection from "@/components/mission";
 import SeasonGreetingsSection from "@/components/season-greetings";
 import UseCasesSection from "@/components/use-case";
@@ -17,6 +18,7 @@ export default function Page() {
         <MissionSection />
         <SeasonGreetingsSection />
         <UseCasesSection />
+        <HowItWorksSection />
       </div>
     </main>
   );

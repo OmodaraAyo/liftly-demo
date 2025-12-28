@@ -3,18 +3,14 @@ import React from "react";
 
 type SectionHeaderProps = {
   headerTitle: string;
+  imageSrc?: string;
+  font?: string;
 };
 
-export default function SectionHeader({ headerTitle }: SectionHeaderProps) {
+export default function SectionHeader({ headerTitle, imageSrc = "/purpose-icon.svg", font = "quicksand" }: SectionHeaderProps) {
   return (
-    <div className="mb-10 md:mb-10 flex items-center gap-3 text-md font-medium uppercase tracking-wider font-quicksand">
-      <Image
-        src="/purpose-icon.svg"
-        alt="Our Purpose Icon"
-        width={40}
-        height={40}
-        className="object-contain"
-      />
+    <div className={`mb-10 flex items-center gap-3 text-md font-medium uppercase tracking-wider font-${font}`}>
+      <Image src={imageSrc} alt="icon" width={40} height={40} className="object-contain" />
       {headerTitle}
     </div>
   );

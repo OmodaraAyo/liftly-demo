@@ -53,7 +53,7 @@ export default function UseCaseSection() {
 
             <Button
               size="lg"
-              className="w-fit bg-green-700 hover:bg-green-800 text-white rounded-full px-8 py-6 text-lg font-medium"
+              className="w-fit bg-liftly-green-400 hover:bg-liftly-green-500 text-white rounded-3xl px-8 py-6 text-lg font-medium"
             >
               Start Application
             </Button>
