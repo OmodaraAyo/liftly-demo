@@ -9,7 +9,7 @@ export default function MissionSection() {
         {/* Section Header */}
         <SectionHeader headerTitle="Our Purpose" />
 
-        {/* Main content area with title and description */}
+        {/* Title and description */}
         <div className="flex flex-col gap-5 md:gap-10 font-inter">
           <div className="">
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight text-foreground max-w-5xl text-balance">
@@ -25,10 +25,9 @@ export default function MissionSection() {
 
             <p>
                Our simple, transparent zero interest loan program is designed to support a wide range of needs. From preparing for seasonal demand to planning important milestones or covering personal expenses, we provide fast, fair funding with no interest and no hidden costs.
-            </p>import sectionHeader from './section-header';
+            </p>
 
 
-            {/* Optional CTA – you can uncomment if you want a button here */}
             {/* <Button size="lg" className="mt-8 w-fit">
               Apply Now
             </Button> */}

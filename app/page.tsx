@@ -1,3 +1,5 @@
+import ContactSection from "@/components/contact";
+import Footer from "@/components/footer";
 import HeroSection from "@/components/hero-section";
 import HowItWorksSection from "@/components/how-it-works";
 import MissionSection from "@/components/mission";
@@ -19,6 +21,8 @@ export default function Page() {
         <SeasonGreetingsSection />
         <UseCasesSection />
         <HowItWorksSection />
+        <ContactSection />
+        <Footer />
       </div>
     </main>
   );
