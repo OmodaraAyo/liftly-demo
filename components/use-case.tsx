@@ -8,6 +8,7 @@ import { Autoplay, EffectFade } from "swiper/modules";
 import "swiper/css";
 
 import { useState, useRef, useEffect } from "react";
+import LoanApplicationDialog from "./loan-form";
 
 export default function UseCaseSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -42,7 +43,9 @@ export default function UseCaseSection() {
                 variant="ghost"
                 onClick={() => handleTitleClick(index)}
                 className={`group px-0 py-0 h-auto justify-start bg-transparent hover:bg-transparent transition-transform duration-300 text-gray-500 ${
-                  activeIndex === index ? "scale-100 text-liftly-green-700" : "scale-95"
+                  activeIndex === index
+                    ? "scale-100 text-liftly-green-700"
+                    : "scale-95"
                 }`}
               >
                 <h3 className="text-2xl md:text-3xl lg:text-5xl font-semibold tracking-wide">
@@ -51,12 +54,14 @@ export default function UseCaseSection() {
               </Button>
             ))}
 
-            <Button
-              size="lg"
-              className="w-fit bg-liftly-green-400 hover:bg-liftly-green-500 text-white rounded-3xl px-8 py-6 text-lg font-medium"
-            >
-              Start Application
-            </Button>
+            <LoanApplicationDialog>
+              <Button
+                size="lg"
+                className="w-fit bg-liftly-green-400 hover:bg-liftly-green-500 text-white rounded-3xl px-8 py-6 text-lg font-medium"
+              >
+                Start Application
+              </Button>
+            </LoanApplicationDialog>
           </div>
 
           {/* Images */}

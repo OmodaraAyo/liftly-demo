@@ -37,27 +37,27 @@
   --sidebar-accent-foreground: oklch(0.25 0.02 247);
   --sidebar-border: oklch(0.9 0.005 247);
   --sidebar-ring: oklch(0.25 0.02 247);
-  --liftly-red-100: #FF5A5A;
-  --liftly-red-200: #F40000;
-  --liftly-red-300: #C50000;
+  --liftly-red-100: #ff5a5a;
+  --liftly-red-200: #f40000;
+  --liftly-red-300: #c50000;
   --liftly-red-400: #980000;
-  --liftly-red-500: #6D0000;
+  --liftly-red-500: #6d0000;
   --liftly-red-600: #450000;
   --liftly-red-700: #310000;
-  --liftly-green-100: #00BA00;
+  --liftly-green-100: #00ba00;
   --liftly-green-200: #009900;
-  --liftly-green-300: #007A00;
-  --liftly-green-400: #005B00;
-  --liftly-green-500: #003F00;
+  --liftly-green-300: #007a00;
+  --liftly-green-400: #005b00;
+  --liftly-green-500: #003f00;
   --liftly-green-600: #002400;
   --liftly-green-700: #001800;
-  --liftly-orange-100: #FF8838;
-  --liftly-orange-200: #FF6800;
-  --liftly-orange-300: #D15400;
-  --liftly-orange-400: #9E4000;
-  --liftly-orange-500: #6B2B00;
+  --liftly-orange-100: #ff8838;
+  --liftly-orange-200: #ff6800;
+  --liftly-orange-300: #d15400;
+  --liftly-orange-400: #9e4000;
+  --liftly-orange-500: #6b2b00;
   --liftly-orange-600: #381700;
-  --liftly-orange-700: #1F0D00;
+  --liftly-orange-700: #1f0d00;
 }
 
 .dark {
@@ -93,27 +93,27 @@
   --sidebar-accent-foreground: oklch(0.99 0.002 247);
   --sidebar-border: oklch(0.25 0.02 247);
   --sidebar-ring: oklch(0.7 0.01 247);
-  --liftly-red-100: #FF5A5A;
-  --liftly-red-200: #F40000;
-  --liftly-red-300: #C50000;
+  --liftly-red-100: #ff5a5a;
+  --liftly-red-200: #f40000;
+  --liftly-red-300: #c50000;
   --liftly-red-400: #980000;
-  --liftly-red-500: #6D0000;
+  --liftly-red-500: #6d0000;
   --liftly-red-600: #450000;
   --liftly-red-700: #310000;
-  --liftly-green-100: #00BA00;
+  --liftly-green-100: #00ba00;
   --liftly-green-200: #009900;
-  --liftly-green-300: #007A00;
-  --liftly-green-400: #005B00;
-  --liftly-green-500: #003F00;
+  --liftly-green-300: #007a00;
+  --liftly-green-400: #005b00;
+  --liftly-green-500: #003f00;
   --liftly-green-600: #002400;
   --liftly-green-700: #001800;
-  --liftly-orange-100: #FF8838;
-  --liftly-orange-200: #FF6800;
-  --liftly-orange-300: #D15400;
-  --liftly-orange-400: #9E4000;
-  --liftly-orange-500: #6B2B00;
+  --liftly-orange-100: #ff8838;
+  --liftly-orange-200: #ff6800;
+  --liftly-orange-300: #d15400;
+  --liftly-orange-400: #9e4000;
+  --liftly-orange-500: #6b2b00;
   --liftly-orange-600: #381700;
-  --liftly-orange-700: #1F0D00;
+  --liftly-orange-700: #1f0d00;
 }
 
 @theme inline {
@@ -177,8 +177,6 @@
   --color-liftly-orange-500: var(--liftly-orange-500);
   --color-liftly-orange-600: var(--liftly-orange-600);
   --color-liftly-orange-700: var(--liftly-orange-700);
-
-
 }
 
 @layer base {
@@ -192,7 +190,8 @@
 
 @font-face {
   font-family: "Ngetic Modern";
-  src: local("Ngetic Modern"),
+  src:
+    local("Ngetic Modern"),
     url("/fonts/ngetic-modern/NgeticModern-Regular.woff2") format("woff2"),
     url("/fonts/ngetic-modern/NgeticModern-Regular.woff") format("woff");
   font-weight: 400;
@@ -210,7 +209,6 @@
   font-display: swap;
 }
 
-
 @layer components {
   .btn-primary {
     @apply bg-primary text-primary-foreground hover:bg-primary/90;
@@ -227,6 +225,30 @@
   .clip-diagonal-top-right {
     /* clip-path: polygon(0 0, 100% 0, 100% 100%, 20 32%); */
     clip-path: polygon(0 0, 100% 0, 100% 100%, 20% 32%);
+  }
+  .scroll-modern::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scroll-modern::-webkit-scrollbar-track {
+    background: #e5e7eb;
+    border-radius: 10px;
+  }
+
+  .scroll-modern::-webkit-scrollbar-thumb {
+    background: #9ca3af;
+    border-radius: 10px;
+    border: 1px solid #f8fafc;
+  }
+
+  .scroll-modern::-webkit-scrollbar-thumb:hover {
+    background: #6b7280;
+  }
+
+  /* Firefox support */
+  .scroll-modern {
+    scrollbar-width: thin;
+    scrollbar-color: #9ca3af #e5e7eb;
   }
 }
 
