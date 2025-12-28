@@ -29,7 +29,7 @@ export default function HeroSection() {
       <div className="relative z-10 w-full px-6 md:px-12 flex flex-col justify-between min-h-screen lg:min-h-full pt-12 pb-3">
         <div className="flex justify-between items-center">
           <Image
-            src="/Liftly + Santa hat.svg"
+            src="/Liftly-Santa-hat.svg"
             alt="Digitale Doetank"
             width={200}
             height={70}
