@@ -113,7 +113,7 @@ export default function LoanApplicationDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
 
-      <DialogContent className="w-full md:max-w-3xl px-4 md:px-8 bg-white rounded-lg max-h-dvh md:max-h-[90vh] overflow-y-auto">
+      <DialogContent className="w-[95vw] md:max-w-3xl px-4 md:px-8 bg-white rounded-lg max-h-[85vh] md:max-h-[90vh] overflow-y-auto">
         <DialogHeader className="text-left mb-6">
           <DialogTitle className="text-2xl font-semibold -mt-3">
             Loan Application
@@ -199,7 +199,7 @@ export default function LoanApplicationDialog({
                   required
                   disabled={isStatesLoading || !!statesError}
                 >
-                  <SelectTrigger id="state" className="w-full">
+                  <SelectTrigger id="state" className="w-full text-base">
                     <SelectValue placeholder="Select state" />
                   </SelectTrigger>
                   <SelectContent>
