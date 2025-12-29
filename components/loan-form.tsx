@@ -113,17 +113,18 @@ export default function LoanApplicationDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
 
-      <DialogContent className="w-[95vw] md:max-w-3xl px-4 md:px-8 bg-white rounded-lg max-h-[85vh] md:max-h-[90vh] overflow-y-auto">
+      <DialogContent className="w-full sm:w-[95vw] md:max-w-3xl! px-0 bg-white rounded-xl max-h-[85vh] md:max-h-[90vh] overflow-y-auto overscroll-behavior-contain touch-pan-y max-w-[90vw]!">
         <DialogHeader className="text-left mb-6">
-          <DialogTitle className="text-2xl font-semibold -mt-3">
+          <DialogTitle className="text-2xl font-semibold -mt-3 px-5 md:px-8">
             Loan Application
           </DialogTitle>
         </DialogHeader>
 
-        <div className="-mx-4 md:-mx-8 border-t border-liftly-green-700 -mt-6 mb-4"></div>
+        
+        <div className="border-t border-liftly-green-700 -mt-6 mb-4"></div>
 
         {/* <ScrollArea className="max-h-[70vh] pr-7"> */}
-          <form onSubmit={handleFormSubmit} className="space-y-8">
+          <form onSubmit={handleFormSubmit} className="space-y-8 px-5 md:px-8 relative">
             {/* Name Fields */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
@@ -319,8 +320,7 @@ export default function LoanApplicationDialog({
               <p className="text-xs text-muted-foreground">Maximum 500 characters</p>
             </div>
 
-            <div className="-mx-4 md:-mx-8 border-t border-liftly-green-700 mb-4"></div>
-
+            <div className="absolute bottom-7 left-0 right-0 w-full border-t border-liftly-green-700"></div>
             <Button
               type="submit"
               size="lg"
