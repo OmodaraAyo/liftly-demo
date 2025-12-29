@@ -186,6 +186,26 @@
   body {
     @apply bg-background text-foreground;
   }
+  
+ html,
+  body {
+    scrollbar-width: none;          /* Firefox - completely hides scrollbar */
+    -ms-overflow-style: none;       /* Old Edge / IE */
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;                  /* Chrome, Edge, new Safari */
+    width: 0;
+    height: 0;
+    background: transparent;
+  }
+
+  /* Optional: also hide thumb if it somehow appears */
+  html::-webkit-scrollbar-thumb,
+  body::-webkit-scrollbar-thumb {
+    background: transparent;
+  }
 }
 
 @font-face {
@@ -259,4 +279,5 @@
   .font-ngetic {
     font-family: var(--font-ngetic);
   }
+  
 }
