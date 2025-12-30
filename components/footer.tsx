@@ -24,14 +24,14 @@ export default function Footer() {
 
         <h2 className="text-md md:text-xl leading-8 space-y-6 mb-6 flex flex-col md:flex-row justify-between items-start md:items-start">
           <span className="max-w-md text-balanced text-left">
-            Liftly guides people and small businesses toward stress-free funding options that are ethical, transparent, and designed for long-term financial stability.
+            Liftly Credit provides ethical, transparent zero-interest loans that remove financial stress and support long-term stability for individuals, families, and small businesses.
           </span>
-          <span className="text-center md:text-right hover:text-gray-300">contact@liftly.team</span>
+          <span className="text-center md:text-right hover:text-gray-300">contact@liftlycredit.team</span>
         </h2>
 
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 md:gap-0">
           <p className="text-md md:text-xl max-w-4xl leading-8 justify-between flex flex-row gap-2 md:gap-10 md:items-start text-left">
-            <span>&copy; {new Date().getFullYear()} Liftly</span>
+            <span>&copy; {new Date().getFullYear()} LLPC Finance LLC</span>
             <span>Privacy Policy</span>
           </p>
 

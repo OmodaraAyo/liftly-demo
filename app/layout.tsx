@@ -14,11 +14,11 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/liftly-meta-logo-light.png",
+        url: "/favicon-light.png",
         media: "(prefers-color-scheme: light)",
       },
       {
-        url: "/liftly-meta-logo-dark.png",
+        url: "/favicon-dark.png",
         media: "(prefers-color-scheme: dark)",
       },
       {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
         type: "image/svg+xml",
       },
     ],
-    apple: "/liftly-apple-icon.png",
+    apple: "/apple-favicon.png",
   },
 }
 

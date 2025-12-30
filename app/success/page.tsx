@@ -1,5 +1,3 @@
-// app/success/page.tsx (or wherever your success page is)
-
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -11,17 +9,17 @@ export default function SuccessPage() {
       <div className="px-6 py-4 md:px-12 lg:px-20 flex justify-between items-center border-b border-gray-200">
         <Link href="/">
           <Image
-          src="/Liftly + Santa hat.svg"
+          src="/hero-liftly-logo.svg"
           alt="Liftly Logo"
-          width={180}
-          height={60}
+          width={50}
+          height={58}
           className="object-contain"
         />
         </Link>
 
         <Button
           variant="outline"
-          className="rounded-full border-transparent text-white bg-liftly-green-500 px-8 py-5 text-lg font-medium transition-all hover:bg-liftly-green-700 hover:text-white duration-300"
+          className="rounded-2xl border-transparent text-white bg-liftly-green-500 px-8 py-5 text-lg font-medium transition-all hover:bg-liftly-green-700 hover:text-white duration-300"
           asChild
         >
           <Link href="mailto:support@liftly.com">Support</Link>
@@ -34,8 +32,8 @@ export default function SuccessPage() {
             <Image
               src="/success-check-mark.png"
               alt="Success"
-              width={70}
-              height={70}
+              width={78}
+              height={78}
               className="object-contain"
             />
           </div>
@@ -46,7 +44,7 @@ export default function SuccessPage() {
           </h1>
 
           {/* Description */}
-          <p className="text-md text-liftly-green-700 leading-relaxed max-w-md mx-auto font-light">
+          <p className="text-md text-liftly-green-700 leading-relaxed max-w-md mx-auto font-light lg:text-lg lg:max-w-lg">
             Thank you for submitting your request. We are processing your information and will contact you with the next step.
           </p>
 
@@ -55,8 +53,8 @@ export default function SuccessPage() {
             <Button
               asChild
               variant="outline"
-              size="lg"
-              className="rounded-full border-2 border-liftly-green-600 text-liftly-green-600 hover:bg-liftly-green-600 hover:text-white px-12 py-6 text-xl font-medium transition-all duration-300"
+              size="sm"
+              className="rounded-2xl border-2 border-liftly-green-600 text-liftly-green-600 hover:bg-liftly-green-600 hover:text-white px-12 py-5.5 text-xl font-medium transition-all duration-300"
             >
               <Link href="/">Done</Link>
             </Button>
