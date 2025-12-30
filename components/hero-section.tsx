@@ -29,10 +29,10 @@ export default function HeroSection() {
       <div className="relative z-10 w-full px-6 md:px-12 flex flex-col justify-between min-h-screen lg:min-h-full pt-12 pb-3">
         <div className="flex justify-between items-center">
           <Image
-            src="/Liftly-Santa-hat.svg"
+            src="/hero-liftly-logo.svg"
             alt="Digitale Doetank"
-            width={200}
-            height={70}
+            width={70}
+            height={58}
             className="object-contain"
           />
 
@@ -40,7 +40,7 @@ export default function HeroSection() {
             <Button
               variant="outline"
               size="xl"
-              className="rounded-full border-none text-liftly-green-600 backdrop-blur-md bg-white
+              className="rounded-2xl border-none text-liftly-green-600 backdrop-blur-md bg-white
                          hover:bg-liftly-green-600 hover:text-white hover:border-white
                          transition-all duration-300 font-ngetic text-[18px] lg:text-[22px] lg:shadow-lg"
             >

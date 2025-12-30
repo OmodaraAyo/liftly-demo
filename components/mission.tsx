@@ -12,8 +12,8 @@ export default function MissionSection() {
         {/* Title and description */}
         <div className="flex flex-col gap-5 md:gap-10 font-inter">
           <div className="">
-            <h2 className="text-3xl md:text-5xl lg:text-6xl font-semibold leading-tight text-foreground max-w-5xl text-balance">
-              Making Christmas Possible with Zero-Interest Loans for Businesses, Families & Individuals
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight text-foreground max-w-5xl text-balance">
+              Making What Matters Most Possible With Zero Interest Loans for Businesses, Families & Individuals
             </h2>
           </div>
 
@@ -24,7 +24,7 @@ export default function MissionSection() {
             </p>
 
             <p>
-               Our simple, transparent zero interest loan program is designed to support a wide range of needs. From preparing for seasonal demand to planning important milestones or covering personal expenses, we provide fast, fair funding with no interest and no hidden costs.
+               Our simple, transparent zero interest loan program is designed to support a wide range of needs. From preparing for seasonal demand to planning important milestones or covering personal expenses.
             </p>
 
 

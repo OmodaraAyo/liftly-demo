@@ -8,7 +8,7 @@ export default function ContactSection() {
       <div className="px-6 md:px-12 w-full text-liftly-green-700">
         <div className="flex flex-col gap-4 font-inter items-center py-3">
         <p className="space-y-10 text-sm md:text-xl md:max-w-xl text-balance tracking-wide leading-8">Want to know more? Send us a message.</p>
-        <h2 className="text-4xl md:text-5xl lg:text-8xl font-bold leading-tight tracking-wider text-foreground max-w-5xl text-balance hover:text-liftly-red-200 cursor-pointer">contact@liftly.team</h2>
+        <p className=" text-center w-full text-4xl md:text-5xl lg:text-8xl font-bold leading-tight tracking-wider md:tracking-normal xl:tracking-wider text-foreground max-w-5xl text-balance hover:text-liftly-red-200 cursor-pointer">contact@liftly.team</p>
         </div>
       </div>
     </section>

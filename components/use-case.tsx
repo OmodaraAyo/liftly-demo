@@ -57,7 +57,7 @@ export default function UseCaseSection() {
             <LoanApplicationDialog>
               <Button
                 size="lg"
-                className="w-fit bg-liftly-green-400 hover:bg-liftly-green-500 text-white rounded-3xl px-8 py-6 text-lg font-medium"
+                className="w-fit bg-liftly-green-400 hover:bg-liftly-green-500 text-white rounded-3xl px-8 py-6 text-lg font-medium rounded-2xl"
               >
                 Start Application
               </Button>
@@ -69,6 +69,8 @@ export default function UseCaseSection() {
             <Swiper
               slidesPerView={1}
               direction="vertical"
+              touchStartPreventDefault={false}
+              passiveListeners={false}   
               modules={[Autoplay, EffectFade]}
               allowTouchMove={false}
               className="w-full h-125 rounded-3xl"
