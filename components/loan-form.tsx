@@ -21,7 +21,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { ScrollArea } from "./ui/scroll-area";
 import { toast } from "sonner";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
@@ -61,7 +60,6 @@ export default function LoanApplicationDialog({
   const [selectedCity, setSelectedCity] = useState("");
   const [zipCode, setZipCode] = useState("");
 
-  // Load US states from API
   const {
     data: geoData,
     isLoading: isStatesLoading,

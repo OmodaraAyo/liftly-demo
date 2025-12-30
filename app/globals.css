@@ -186,16 +186,16 @@
   body {
     @apply bg-background text-foreground;
   }
-  
+
  html,
   body {
-    scrollbar-width: none;          /* Firefox - completely hides scrollbar */
-    -ms-overflow-style: none;       /* Old Edge / IE */
+    scrollbar-width: none;/* Firefox - completely hides scrollbar */
+    -ms-overflow-style: none;/* Old Edge / IE */
   }
 
   html::-webkit-scrollbar,
   body::-webkit-scrollbar {
-    display: none;                  /* Chrome, Edge, new Safari */
+    display: none;/* Chrome, Edge, new Safari */
     width: 0;
     height: 0;
     background: transparent;
