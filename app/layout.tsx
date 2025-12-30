@@ -9,8 +9,9 @@ const _inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const _quicksand = Quicksand({ subsets: ["latin"], variable: "--font-quicksand" })
 
 export const metadata: Metadata = {
-  title: "Liftly",
-  description: "Quick application for zero-interest support loans. Apply in 2-3 minutes",
+  title: "Liftly Credit - Zero-Interest Personal Loans | Fast & Ethical Funding",
+  description: "Apply for true zero-interest loans in minutes. No fees, no hidden costs. Ethical funding for life's important moments - personal, family, or business needs.",
+  keywords: ["zero interest loans", "no interest personal loans", "ethical loans", "fast loan approval", "transparent funding", "personal loans no fees"],
   icons: {
     icon: [
       {
