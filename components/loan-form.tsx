@@ -325,7 +325,7 @@ export default function LoanApplicationDialog({
               type="submit"
               size="lg"
               disabled={isSubmitting}
-              className="w-full bg-liftly-green-600 hover:bg-liftly-green-700 text-white py-6 text-lg rounded-full font-medium"
+              className="w-full bg-liftly-green-600 hover:bg-liftly-green-700 text-white py-6 text-lg rounded-2xl font-medium"
             >
               {isSubmitting ? (
                 <>
