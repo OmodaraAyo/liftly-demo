@@ -23,7 +23,7 @@ export const metadata: Metadata = {
         media: "(prefers-color-scheme: dark)",
       },
       {
-        url: "/liftly-icon.svg",
+        url: "/favicon.svg",
         type: "image/svg+xml",
       },
     ],
