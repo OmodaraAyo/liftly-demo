@@ -26,7 +26,7 @@ export default function Footer() {
           <span className="max-w-md text-balanced text-left">
             Liftly Credit provides ethical, transparent zero-interest loans that remove financial stress and support long-term stability for individuals, families, and small businesses.
           </span>
-          <span className="text-center md:text-right hover:text-gray-300">contact@liftlycredit.team</span>
+          <span className="text-center md:text-right hover:text-gray-300">contact@liftly.team</span>
         </h2>
 
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 md:gap-0">
