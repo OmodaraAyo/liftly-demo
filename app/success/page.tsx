@@ -22,7 +22,7 @@ export default function SuccessPage() {
           className="rounded-2xl border-transparent text-white bg-liftly-green-500 px-8 py-5 text-lg font-medium transition-all hover:bg-liftly-green-700 hover:text-white duration-300"
           asChild
         >
-          <Link href="mailto:support@liftly.com">Support</Link>
+          <Link href="mailto:liftlycredit@outlook.com">Support</Link>
         </Button>
       </div>
 
