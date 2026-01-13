@@ -4,6 +4,7 @@ import { Inter, Quicksand } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 import { Toaster } from "@/components/ui/sonner"
+import { GoogleTagManager } from '@next/third-parties/google'
 
 const _inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const _quicksand = Quicksand({ subsets: ["latin"], variable: "--font-quicksand" })
@@ -39,8 +40,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${_inter.variable} ${_quicksand.variable} font-sans antialiased`}>
-        {children}
-        <Analytics />
+        <main>{children}</main>
+        <GoogleTagManager gtmId="GTM-MRP9L53Q" />
+        {/* <Analytics /> */}
         <Toaster/>
       </body>
     </html>

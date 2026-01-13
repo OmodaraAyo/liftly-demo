@@ -28,8 +28,8 @@ import { E164Number } from "libphonenumber-js";
 import { useRouter } from "next/navigation";
 import { submitLoanRequest } from "@/app/actions";
 import usaStateCityList from "usastatecitylist";
+import { sendGTMEvent } from "@next/third-parties/google";
 
-const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
 interface LoanApplicationDialogProps {
   children: React.ReactNode;
@@ -59,12 +59,7 @@ export default function LoanApplicationDialog({
   const [availableCities, setAvailableCities] = useState<string[]>([]);
   const [selectedCity, setSelectedCity] = useState("");
   const [zipCode, setZipCode] = useState("");
-
-  const {
-    data: geoData,
-    isLoading: isStatesLoading,
-    error: statesError,
-  } = useSWR("/api/geo", fetcher, { revalidateOnFocus: false });
+  const [isCitylOading, setIsCityLoading ] = useState(false)
 
   const usStatesList = usaStateCityList.GetState();
 
@@ -76,10 +71,15 @@ export default function LoanApplicationDialog({
       return;
     }
 
-    const citiesForSelectedState = usaStateCityList.GetCities(selectedState) || [];
-    setAvailableCities(citiesForSelectedState);
-    setSelectedCity("");
-    setZipCode("");
+    setIsCityLoading(true);
+
+    setTimeout(() => {
+      const citiesForSelectedState = usaStateCityList.GetCities(selectedState) || [];
+      setAvailableCities(citiesForSelectedState);
+      setSelectedCity("");
+      setZipCode("");
+      setIsCityLoading(false)
+    }, 1000);
   }, [selectedState]);
 
   const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -94,8 +94,25 @@ export default function LoanApplicationDialog({
     formData.set("zip", zipCode);
 
     try {
-      console.log("Submitting Loan Application:", Object.fromEntries(formData));
+      // console.log("Submitting Loan Application:", Object.fromEntries(formData));
       await submitLoanRequest(formData);
+      
+      sendGTMEvent({
+        'event': 'generate_lead',
+        'form_id': 'loan-application',
+        'form_status': 'submitted',
+        'form_location': 'landing-page',
+        'form_type': 'Loan Application',
+        'loan_amount': Number(formData.get('amount')) || 0,
+        'loan_term': formData.get('term') as String || 'unknown',
+        'state': selectedState,
+        'city': selectedCity,
+        'zip': zipCode,
+        'goal': (formData.get('goal') as string || '').substring(0, 100),
+        'referral': formData.get('referral') as string || '',
+        'value': 1000,
+        'currency': 'USD'
+      })
       toast.success("Loan application submitted successfully!");
       router.push("/success");
     } catch (err) {
@@ -196,7 +213,7 @@ export default function LoanApplicationDialog({
                   value={selectedState}
                   onValueChange={setSelectedState}
                   required
-                  disabled={isStatesLoading || !!statesError}
+                  // disabled={isStatesLoading || !!statesError}
                 >
                   <SelectTrigger id="state" className="w-full text-base">
                     <SelectValue placeholder="Select state" />
@@ -219,7 +236,7 @@ export default function LoanApplicationDialog({
                   value={selectedCity}
                   onValueChange={setSelectedCity}
                   required
-                  disabled={!availableCities.length}
+                  disabled={!availableCities.length || isCitylOading}
                 >
                   <SelectTrigger id="city" className="w-full">
                     <SelectValue placeholder="Select city" />
