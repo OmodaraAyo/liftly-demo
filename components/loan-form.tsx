@@ -29,6 +29,7 @@ import { useRouter } from "next/navigation";
 import { submitLoanRequest } from "@/app/actions";
 import usaStateCityList from "usastatecitylist";
 import { sendGTMEvent } from "@next/third-parties/google";
+import { ScrollArea } from "./ui/scroll-area";
 
 
 interface LoanApplicationDialogProps {
@@ -94,7 +95,6 @@ export default function LoanApplicationDialog({
     formData.set("zip", zipCode);
 
     try {
-      // console.log("Submitting Loan Application:", Object.fromEntries(formData));
       await submitLoanRequest(formData);
       
       sendGTMEvent({
@@ -128,7 +128,7 @@ export default function LoanApplicationDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
 
-      <DialogContent className="w-full sm:w-[95vw] md:max-w-3xl! px-0 bg-white rounded-xl max-h-[85vh] md:max-h-[90vh] overflow-y-auto overscroll-behavior-contain touch-pan-y max-w-[90vw]!">
+      <DialogContent className="w-full sm:w-[95vw] md:max-w-3xl! px-0 bg-white rounded-xl max-h-[85vh] md:max-h-[90vh] overflow-hidden touch-pan-y max-w-[90vw]!">
         <DialogHeader className="text-left mb-6">
           <DialogTitle className="text-2xl font-semibold -mt-3 px-5 md:px-8">
             Loan Application
@@ -138,7 +138,7 @@ export default function LoanApplicationDialog({
         
         <div className="border-t border-liftly-green-700 -mt-6 mb-4"></div>
 
-        {/* <ScrollArea className="max-h-[70vh] pr-7"> */}
+        <ScrollArea className="max-h-[70vh] overscroll-contain touch-pan-y">
           <form onSubmit={handleFormSubmit} className="space-y-8 px-5 md:px-8 relative">
             {/* Name Fields */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -352,7 +352,7 @@ export default function LoanApplicationDialog({
               )}
             </Button>
           </form>
-        {/* </ScrollArea> */}
+        </ScrollArea>
       </DialogContent>
     </Dialog>
   );
