@@ -1,7 +1,7 @@
 "use server"
 
 import LoanApplication from "@/database/models/LoanApplications";
-import connectToMongo from "@/database/mongodb";
+import connectToMongo from "@/lib/mongodb";
 import { Resend } from "resend"
 const resend = new Resend(process.env.RESEND_API_KEY)
 

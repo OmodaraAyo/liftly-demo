@@ -9,7 +9,7 @@ export default function HeroSection() {
     <section className="relative min-h-screen flex items-start justify-center overflow-hidden lg:h-200">
       {/* Background Image */}
       <div className="absolute inset-0 ">
-        <Link href="/">
+        <Link href="/" className="absolute inset-0 ">
         <Image
           src="/hero-section-christmas-image.svg"
           alt="hero"
@@ -30,10 +30,10 @@ export default function HeroSection() {
         <div className="flex justify-between items-center">
           <Image
             src="/hero-liftly-logo.svg"
-            alt="Digitale Doetank"
+            alt="liftly credit"
             width={70}
-            height={58}
-            className="object-contain"
+            height={70}
+            className="object-contain w-17.5 h-17.5"
           />
 
           <LoanApplicationDialog>
@@ -70,8 +70,6 @@ export default function HeroSection() {
           </div>
           <p className="text-lg md:text-xl mb-4 opacity-90">Scroll down</p>
         </div>
-
-         {/* <LoanForm /> */}
       </div>
     </section>
   );

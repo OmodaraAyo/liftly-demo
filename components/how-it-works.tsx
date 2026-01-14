@@ -57,7 +57,7 @@ export default function HowItWorksSection() {
                       alt={step.title}
                       width={index === 2 ? 32 : 21}
                       height={index === 2 ? 32 : 21}
-                      className=""
+                      className="object-contain"
                     />
                   ) : (
                     <step.icon className="w-5 h-5 md:w-6 md:h-6 text-white" />
